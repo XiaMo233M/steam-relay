@@ -1,0 +1,28 @@
+[package]
+name = "steam-relay"
+version = "0.1.0"
+description = "General-purpose Steam remote multiplayer client with declarative rules, multi-channel relay (frp/IPv6/EasyTier), and UDP probe selection"
+authors = ["steam-relay contributors"]
+edition = "2021"
+
+[lib]
+name = "steam_relay_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+anyhow = "1"
+base64 = "0.22"
+rand = "0.8"
+if-addrs = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"

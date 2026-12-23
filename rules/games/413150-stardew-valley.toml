@@ -1,0 +1,46 @@
+[meta]
+schema_version = 1
+appid = 413150
+slug = "stardew-valley"
+name_zh = "星露谷物语"
+name_en = "Stardew Valley"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "listen_direct"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+
+[[network.ports]]
+name = "game"
+protocol = "udp"
+default_port = 24642
+required = true
+must_preserve_port_number = false
+
+[channels]
+supported = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "vlan_wireguard", "official_fallback"]
+recommended_order = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = false
+notes = "无反作弊、无独立专用服；房主在游戏内「合作 → 主持」开房后原生监听 UDP 24642，朋友通过「加入局域网游戏」输入 IP:端口 即可跳过 Steam 邀请码慢中继。全面支持 EasyTier、自建 frp SUDP、以及樱花 FRP / 向日葵等手动 UDP 端口转发。"
+
+[deployment]
+has_official_ds = false
+host_targets = []
+
+[join_experience]
+method = "manual"
+console_command_template = "{{endpoint.host}}:{{endpoint.port}}"
+pre_join_checks = ["host_built_cabin_for_each_friend"]
+friend_steps_zh = [
+  "房主从「合作 → 主持」加载农场（确保已为每位朋友建好联机小屋，并在设置中允许 IP 连接）",
+  "房主在本软件点击「一键打通联机通道」生成房间码发给朋友",
+  "朋友粘贴房间码建立通道后，进入《星露谷物语》→「合作」→「加入局域网游戏」，输入 {{endpoint.host}}:{{endpoint.port}} 即可直连"
+]

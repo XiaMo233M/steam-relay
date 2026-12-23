@@ -1,0 +1,42 @@
+[meta]
+schema_version = 1
+appid = 548430
+slug = "deep-rock-galactic"
+name_zh = "深岩银河"
+name_en = "Deep Rock Galactic"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "partial"
+multiplayer_mode = "steam_p2p_hijack_experimental"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+ports = []
+
+[channels]
+supported = ["p2p_vlan_hijack", "vlan_easytier", "official_fallback"]
+recommended_order = ["p2p_vlan_hijack", "official_fallback"]
+frp_modes = []
+vlan_requires_broadcast = false
+notes = "【虚拟局域网劫持 (实验)】无反作弊、无官方专用服与裸 IP 输入框，默认走 Steamworks P2P。全员在 Steam 设置「共享 IP=仅好友/始终」并加入同一 EasyTier 10.14.0.0/24 虚拟局域网后，可通过可一键回滚的 Windows 防火墙屏蔽 Valve SDR 中继 IP（保留 Steam CM 信令），引导 P2P 直连候选走虚拟网卡。严禁改文件/注入；超时可一键回滚。"
+
+[deployment]
+has_official_ds = false
+host_targets = []
+
+[join_experience]
+method = "manual"
+pre_join_checks = [
+  "steam_share_ip_friends_or_always",
+  "easytier_vlan_and_sdr_shield_ready"
+]
+friend_steps_zh = [
+  "全员在 Steam → 设置 → 游戏中 → Steam 网络 → 将「共享 IP 地址」设为「仅好友」或「始终」",
+  "房主点击「开启通道劫持 (屏蔽 SDR + 拉起 EasyTier)」生成房间码；朋友粘贴房间码加入同一 10.14.0.0/24 虚拟局域网",
+  "照常通过 Steam 好友邀请或游戏内好友列表加入任务；在实时流量面板确认 sr-easytier0 收发字节持续增长即生效，若超时可一键回滚至官方 SDR"
+]

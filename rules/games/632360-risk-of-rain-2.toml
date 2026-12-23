@@ -1,0 +1,46 @@
+[meta]
+schema_version = 1
+appid = 632360
+slug = "risk-of-rain-2"
+name_zh = "雨中冒险 2"
+name_en = "Risk of Rain 2"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "partial"
+multiplayer_mode = "steam_p2p_hijack_experimental"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+ports = []
+
+[channels]
+supported = ["p2p_vlan_hijack", "vlan_easytier", "official_fallback"]
+recommended_order = ["p2p_vlan_hijack", "official_fallback"]
+frp_modes = []
+vlan_requires_broadcast = false
+notes = "【虚拟局域网劫持 (实验)】官方专用服 1180760 已于 2026-11 停发（实测 0 字节 EmptySteamDepot），但 RoR2 关闭跨平台(Crossplay)后使用 Facepunch.Steamworks 经典 Steam P2P (ISteamNetworking::SendP2PPacket)，无反作弊。在全员关闭 Crossplay、Steam 设置「共享 IP=仅好友/始终」并加入同一 EasyTier 虚拟局域网 (10.14.0.0/24) 后，可通过可一键回滚的 Windows 防火墙规则屏蔽 Steam SDR 中继 IP/端口（保留 Steam CM 信令），迫使直连 P2P 候选走 10.14.0.x 虚拟网卡。严禁修改游戏文件或注入；若连接超时可一键回滚至官方 SDR。"
+
+[deployment]
+has_official_ds = false
+ds_appid = 1180760
+steamcmd_anonymous = false
+host_targets = []
+
+[join_experience]
+method = "manual"
+pre_join_checks = [
+  "ror2_disable_crossplay_and_restart",
+  "steam_share_ip_friends_or_always",
+  "easytier_vlan_and_sdr_shield_ready"
+]
+friend_steps_zh = [
+  "全员在《雨中冒险 2》设置 → 游戏玩法中关闭「跨平台联机 (Crossplay)」并完全重启游戏（切回 Steamworks P2P，脱离 EOS 中继）",
+  "全员在 Steam → 设置 → 游戏中 → Steam 网络 → 将「共享 IP 地址」改为「仅好友」或「始终」",
+  "房主点击「开启通道劫持 (屏蔽 SDR + 拉起 EasyTier)」生成 SR1-... 房间码；朋友粘贴房间码加入同一 10.14.0.0/24 虚拟局域网并同步启用 SDR 屏蔽盾",
+  "照常通过 Steam 好友邀请开房/进房（或在游戏控制台使用 connect_steamworks_p2p <房主SteamID64>）；在下方实时流量监控确认 sr-easytier0 虚拟网卡收发字节增长即劫持生效；若超时请一键回滚至官方 SDR"
+]

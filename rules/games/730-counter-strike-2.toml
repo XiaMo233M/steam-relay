@@ -1,0 +1,61 @@
+[meta]
+schema_version = 1
+appid = 730
+slug = "counter-strike-2"
+name_zh = "反恐精英 2 (CS2)"
+name_en = "Counter-Strike 2"
+updated_at = "2026-12-22"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "dedicated_server"
+anti_cheat = "vac"
+anti_cheat_policy = "strict_no_injection_no_divert"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+bypass_sdr_args = "+net_client_steamdatagram_enable_override -1"
+
+[[network.ports]]
+name = "game"
+protocol = "udp"
+default_port = 27015
+required = true
+must_preserve_port_number = false
+
+[channels]
+supported = ["frp", "ipv6_via_local_proxy", "vlan_easytier", "vlan_wireguard", "official_fallback"]
+recommended_order = ["ipv6_via_local_proxy", "frp", "vlan_easytier", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = false
+notes = "仅支持私人专用服直连，严格禁止注入/Hook/WinDivert，严禁触碰官方匹配。服务端安装、启动与私有 .vpk 地图同步直接复用 cs-lan-relay\\server。"
+
+[deployment]
+has_official_ds = true
+ds_appid = 730
+steamcmd_anonymous = true
+host_targets = ["local_pc"]
+min_ram_mb = 6144
+min_disk_gb = 90
+reuse_scripts_from = "cs-lan-relay/server"
+config_files = ["game/csgo/cfg/cs_lan_relay.cfg"]
+start_template = 'powershell -ExecutionPolicy Bypass -File "cs-lan-relay/server/start_cs2.ps1"'
+
+[[deployment.required_tokens]]
+id = "steam_gslt"
+name_zh = "Steam 游戏服务器登录令牌 (GSLT, AppID 730)"
+help_url = "https://steamcommunity.com/dev/managegameservers"
+required_when = "sv_lan == 0"
+
+[join_experience]
+method = "steam_uri"
+uri_template = 'steam://rungameid/730//+net_client_steamdatagram_enable_override -1 +password "{{server.password}}" +connect {{endpoint.host}}:{{endpoint.port}}'
+launch_args_template = '+net_client_steamdatagram_enable_override -1 +password "{{server.password}}" +connect {{endpoint.host}}:{{endpoint.port}}'
+console_command_template = 'net_client_steamdatagram_enable_override -1; password "{{server.password}}"; connect {{endpoint.host}}:{{endpoint.port}}'
+pre_join_checks = ["sync_private_vpk_maps_if_present"]
+friend_steps_zh = [
+  "粘贴房间码并点击「一键加入」",
+  "客户端将校验私有 .vpk 地图（如有）、建立低延迟通道并拉起 CS2 直连进服"
+]

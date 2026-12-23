@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "count": 13,
+  "rules": [
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 105600,
+        "slug": "terraria",
+        "name_zh": "泰拉瑞亚",
+        "name_en": "Terraria",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "listen_direct",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "tcp"
+        ],
+        "ipv6_native": false,
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "tcp",
+            "default_port": 7777,
+            "required": true,
+            "must_preserve_port_number": false
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "frp",
+          "vlan_easytier",
+          "ipv6_via_local_proxy",
+          "vlan_wireguard",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "frp",
+          "vlan_easytier",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "stcp",
+          "tcp",
+          "xtcp"
+        ],
+        "vlan_requires_broadcast": false,
+        "notes": "无反作弊，使用纯 TCP 7777 端口（游戏内 Host & Play 或独立 TerrariaServer.exe / AppID 105610 均原生支持 IP 直连）。完美兼容樱花 FRP / 向日葵等手动 TCP 端口转发通道、通用 frpc 与 EasyTier 虚拟局域网，彻底绕开 Steam 好友邀请高延迟。"
+      },
+      "deployment": {
+        "has_official_ds": true,
+        "ds_appid": 105610,
+        "steamcmd_anonymous": true,
+        "host_targets": [
+          "local_pc",
+          "linux_vps"
+        ],
+        "min_ram_mb": 1024,
+        "min_disk_gb": 1
+      },
+      "join_experience": {
+        "method": "manual",
+        "console_command_template": "{{endpoint.host}}:{{endpoint.port}}",
+        "friend_steps_zh": [
+          "房主在《泰拉瑞亚》选择「多人模式 → 主持并开始游戏」（或运行 TerrariaServer.exe 监听 TCP 7777）",
+          "朋友粘贴房间码点击「建立通道」，记下或复制连接地址 {{endpoint.host}} 与端口 {{endpoint.port}}",
+          "在游戏内选择「多人模式 → 通过 IP 加入」，依次输入地址与端口即可低延迟进服"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 1966720,
+        "slug": "lethal-company",
+        "name_zh": "致命公司",
+        "name_en": "Lethal Company",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "partial",
+        "multiplayer_mode": "steam_p2p_hijack_experimental",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "p2p_vlan_hijack",
+          "vlan_easytier",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "p2p_vlan_hijack",
+          "vlan_easytier",
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【虚拟局域网劫持 (实验)】无反作弊、无独立专用服。在线模式使用 Facepunch.Steamworks P2P，可在全员开启 Steam「共享 IP=仅好友/始终」后启用 EasyTier 10.14.0.0/24 + 可一键回滚 SDR 防火墙屏蔽将流量拉回自建虚拟局域网；游戏亦自带 LAN 模式 (Unity Transport UDP 7777)，可在同 EasyTier 虚拟网段下尝试局域网直连。全程零修改游戏文件。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "pre_join_checks": [
+          "steam_share_ip_friends_or_always",
+          "easytier_vlan_and_sdr_shield_ready"
+        ],
+        "friend_steps_zh": [
+          "全员在 Steam → 设置 → 游戏中 → Steam 网络 → 将「共享 IP 地址」设为「仅好友」或「始终」",
+          "房主点击「开启通道劫持 (屏蔽 SDR + 拉起 EasyTier)」生成房间码发给朋友，朋友粘贴房间码加入同一 10.14.0.0/24 虚拟局域网",
+          "房主在游戏内选择 Online 开房并通过 Steam 好友邀请进入（或在仅拉起 EasyTier 时尝试游戏内 LAN 模式）；通过虚拟网卡流量监控确认劫持生效，超时可一键回滚"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 304930,
+        "slug": "unturned",
+        "name_zh": "未转变者",
+        "name_en": "Unturned",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "official_only",
+        "multiplayer_mode": "official_server_only",
+        "anti_cheat": "battleye",
+        "anti_cheat_policy": "official_only"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【反作弊安全红线 · 仅官方通道】《Unturned》启用 BattlEye 内核级反作弊（及 VAC）。遵循本项目「不触碰任何带反作弊的游戏、严禁劫持与注入」原则，明确标注为 official_only 且彻底禁用任何通道劫持功能。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "friend_steps_zh": [
+          "本游戏受 BattlEye 反作弊保护，steam-relay 严格禁止对其进行任何劫持、注入或驱动级干预",
+          "请直接通过 Steam 启动使用官方联机通道"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 322330,
+        "slug": "dont-starve-together",
+        "name_zh": "饥荒：联机版",
+        "name_en": "Don't Starve Together",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "dedicated_server",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": [
+          {
+            "name": "master_game",
+            "protocol": "udp",
+            "default_port": 10999,
+            "required": true,
+            "must_preserve_port_number": true
+          },
+          {
+            "name": "caves_game",
+            "protocol": "udp",
+            "default_port": 11000,
+            "required": false,
+            "must_preserve_port_number": true
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "vlan_easytier",
+          "vlan_wireguard",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": true,
+        "notes": "【首个端到端验收游戏 · 2026-12-23】SteamCMD AppID 343050 匿名可装（约 4.7 GB）。开启洞穴时 Master(10999/UDP) 与 Caves(11000/UDP) 必须同端口映射，优先推荐 EasyTier 虚拟局域网（开启 UDP 广播中继）避免洞穴迁移地址错配；frp SUDP 双端口与公网 IPv6 本地 4-to-6 代理同样支持。"
+      },
+      "deployment": {
+        "has_official_ds": true,
+        "ds_appid": 343050,
+        "steamcmd_anonymous": true,
+        "host_targets": [
+          "local_pc",
+          "linux_vps"
+        ],
+        "min_ram_mb": 2048,
+        "min_disk_gb": 6,
+        "save_dir_template": "%USERPROFILE%/Documents/Klei/DoNotStarveTogether/{{cluster_name}}",
+        "required_tokens": [
+          {
+            "id": "klei_cluster_token",
+            "name_zh": "Klei 服务器令牌 (cluster_token.txt)",
+            "help_url": "https://accounts.klei.com/account/game/servers?game=DontStarveTogether",
+            "required_when": "always"
+          }
+        ]
+      },
+      "join_experience": {
+        "method": "lan_browser_or_clipboard_console",
+        "console_command_template": "c_connect(\"{{endpoint.host}}\", {{endpoint.port}}, \"{{server.password}}\")",
+        "pre_join_checks": [
+          "ensure_matching_mods_if_any"
+        ],
+        "friend_steps_zh": [
+          "点击「一键连接」加入房间通道并启动《饥荒：联机版》",
+          "进入「浏览游戏」→ 勾选「仅局域网 (LAN)」即可看到房间；若未显示请按 ~ 打开控制台粘贴已复制的 c_connect 命令回车"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 3241660,
+        "slug": "repo",
+        "name_zh": "R.E.P.O.",
+        "name_en": "R.E.P.O.",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "official_only",
+        "multiplayer_mode": "official_server_only",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【如实标注 · 仅官方通道】虽然《R.E.P.O.》无反作弊，但其原版联机与语音底层走 Photon Cloud（Photon PUN / Voice）云服务器中继，而非 Steam SDR 或本地监听端口。为坚守「不注入、不装第三方 Mod 改游戏文件」红线，屏蔽 Steam SDR 或端口转发对原版无效，因此如实标注仅官方通道。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "friend_steps_zh": [
+          "原版《R.E.P.O.》使用 Photon Cloud 云中继（非 Steam P2P/SDR），无法通过屏蔽 SDR 或端口转发改道自建通道",
+          "请直接通过 Steam 启动使用官方联机（可在游戏内尝试切换更近的 Photon 区域，如 Asia / JP / HK）"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 413150,
+        "slug": "stardew-valley",
+        "name_zh": "星露谷物语",
+        "name_en": "Stardew Valley",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "listen_direct",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "udp",
+            "default_port": 24642,
+            "required": true,
+            "must_preserve_port_number": false
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "vlan_wireguard",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": false,
+        "notes": "无反作弊、无独立专用服；房主在游戏内「合作 → 主持」开房后原生监听 UDP 24642，朋友通过「加入局域网游戏」输入 IP:端口 即可跳过 Steam 邀请码慢中继。全面支持 EasyTier、自建 frp SUDP、以及樱花 FRP / 向日葵等手动 UDP 端口转发。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "console_command_template": "{{endpoint.host}}:{{endpoint.port}}",
+        "pre_join_checks": [
+          "host_built_cabin_for_each_friend"
+        ],
+        "friend_steps_zh": [
+          "房主从「合作 → 主持」加载农场（确保已为每位朋友建好联机小屋，并在设置中允许 IP 连接）",
+          "房主在本软件点击「一键打通联机通道」生成房间码发给朋友",
+          "朋友粘贴房间码建立通道后，进入《星露谷物语》→「合作」→「加入局域网游戏」，输入 {{endpoint.host}}:{{endpoint.port}} 即可直连"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 427520,
+        "slug": "factorio",
+        "name_zh": "异星工厂",
+        "name_en": "Factorio",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "listen_direct",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": true,
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "udp",
+            "default_port": 34197,
+            "required": true,
+            "must_preserve_port_number": false
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "ipv6_direct",
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "ipv6_direct",
+          "vlan_easytier",
+          "frp",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": true,
+        "notes": "无反作弊（基于确定性锁步校验），原生支持 IPv6、局域网发现与 UDP 34197 地址直连，也可用本机游戏自带 --start-server 跑无头服。支持所有通道（公网 IPv6 直连、EasyTier 局域网广播、自建 frp SUDP 及手动 UDP 端口转发）。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": [
+          "local_pc",
+          "linux_vps"
+        ],
+        "min_ram_mb": 2048,
+        "min_disk_gb": 4
+      },
+      "join_experience": {
+        "method": "launch_args",
+        "launch_args_template": "--mp-connect {{endpoint.host}}:{{endpoint.port}}",
+        "console_command_template": "{{endpoint.host}}:{{endpoint.port}}",
+        "friend_steps_zh": [
+          "房主在《异星工厂》选择「多人游戏 → 主持存档/新游戏」，保持默认 UDP 34197 端口并勾选允许局域网",
+          "朋友粘贴房间码点击「建立通道」后，在游戏内进入「多人游戏 → 连接到地址」",
+          "粘贴 {{endpoint.host}}:{{endpoint.port}} 即可直连（EasyTier 模式下也可在局域网列表直接看到房间）"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 548430,
+        "slug": "deep-rock-galactic",
+        "name_zh": "深岩银河",
+        "name_en": "Deep Rock Galactic",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "partial",
+        "multiplayer_mode": "steam_p2p_hijack_experimental",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "p2p_vlan_hijack",
+          "vlan_easytier",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "p2p_vlan_hijack",
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【虚拟局域网劫持 (实验)】无反作弊、无官方专用服与裸 IP 输入框，默认走 Steamworks P2P。全员在 Steam 设置「共享 IP=仅好友/始终」并加入同一 EasyTier 10.14.0.0/24 虚拟局域网后，可通过可一键回滚的 Windows 防火墙屏蔽 Valve SDR 中继 IP（保留 Steam CM 信令），引导 P2P 直连候选走虚拟网卡。严禁改文件/注入；超时可一键回滚。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "pre_join_checks": [
+          "steam_share_ip_friends_or_always",
+          "easytier_vlan_and_sdr_shield_ready"
+        ],
+        "friend_steps_zh": [
+          "全员在 Steam → 设置 → 游戏中 → Steam 网络 → 将「共享 IP 地址」设为「仅好友」或「始终」",
+          "房主点击「开启通道劫持 (屏蔽 SDR + 拉起 EasyTier)」生成房间码；朋友粘贴房间码加入同一 10.14.0.0/24 虚拟局域网",
+          "照常通过 Steam 好友邀请或游戏内好友列表加入任务；在实时流量面板确认 sr-easytier0 收发字节持续增长即生效，若超时可一键回滚至官方 SDR"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 550,
+        "slug": "left-4-dead-2",
+        "name_zh": "求生之路 2",
+        "name_en": "Left 4 Dead 2",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "official_only",
+        "multiplayer_mode": "official_server_only",
+        "anti_cheat": "vac",
+        "anti_cheat_policy": "official_only"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【反作弊安全红线 · 仅官方通道】《求生之路 2》启用 VAC (Valve Anti-Cheat)。遵循本项目「不触碰任何带反作弊的游戏、严禁劫持与注入」原则，明确标注为 official_only 且彻底禁用通道劫持功能。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "friend_steps_zh": [
+          "本游戏受 VAC 反作弊保护，steam-relay 严格禁止对其进行任何 P2P 劫持或流量接管",
+          "请直接点击「通过 Steam 启动」使用官方联机或游戏自带联机方式"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 602960,
+        "slug": "barotrauma",
+        "name_zh": "潜渊症",
+        "name_en": "Barotrauma",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "dedicated_server",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "udp",
+            "default_port": 27015,
+            "required": true,
+            "must_preserve_port_number": false
+          },
+          {
+            "name": "query",
+            "protocol": "udp",
+            "default_port": 27016,
+            "required": false,
+            "must_preserve_port_number": false
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "frp",
+          "vlan_easytier",
+          "ipv6_via_local_proxy",
+          "vlan_wireguard",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": false,
+        "notes": "无反作弊，使用 Lidgren UDP 27015 端口，游戏内开房或官方独立专用服 (AppID 1026340) 均原生支持「直接加入 (Direct Join)」。跳过 Steam P2P 代理即可彻底解决潜艇同步卡顿与掉线，支持 EasyTier、自建 frp SUDP 与樱花 FRP / 向日葵 UDP 转发。"
+      },
+      "deployment": {
+        "has_official_ds": true,
+        "ds_appid": 1026340,
+        "steamcmd_anonymous": true,
+        "host_targets": [
+          "local_pc",
+          "linux_vps"
+        ],
+        "min_ram_mb": 2048,
+        "min_disk_gb": 3
+      },
+      "join_experience": {
+        "method": "manual",
+        "console_command_template": "{{endpoint.host}}:{{endpoint.port}}",
+        "friend_steps_zh": [
+          "房主在《潜渊症》选择「主持服务器」（取消纯 Steam P2P，监听 UDP 27015）或启动专用服",
+          "房主点击「一键打通联机通道」生成房间码发给朋友",
+          "朋友建立通道后在游戏内进入「服务器浏览器 → 直接加入」，输入 {{endpoint.host}}:{{endpoint.port}} 即可直连"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 632360,
+        "slug": "risk-of-rain-2",
+        "name_zh": "雨中冒险 2",
+        "name_en": "Risk of Rain 2",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "partial",
+        "multiplayer_mode": "steam_p2p_hijack_experimental",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": []
+      },
+      "channels": {
+        "supported": [
+          "p2p_vlan_hijack",
+          "vlan_easytier",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "p2p_vlan_hijack",
+          "official_fallback"
+        ],
+        "frp_modes": [],
+        "vlan_requires_broadcast": false,
+        "notes": "【虚拟局域网劫持 (实验)】官方专用服 1180760 已于 2026-11 停发（实测 0 字节 EmptySteamDepot），但 RoR2 关闭跨平台(Crossplay)后使用 Facepunch.Steamworks 经典 Steam P2P (ISteamNetworking::SendP2PPacket)，无反作弊。在全员关闭 Crossplay、Steam 设置「共享 IP=仅好友/始终」并加入同一 EasyTier 虚拟局域网 (10.14.0.0/24) 后，可通过可一键回滚的 Windows 防火墙规则屏蔽 Steam SDR 中继 IP/端口（保留 Steam CM 信令），迫使直连 P2P 候选走 10.14.0.x 虚拟网卡。严禁修改游戏文件或注入；若连接超时可一键回滚至官方 SDR。"
+      },
+      "deployment": {
+        "has_official_ds": false,
+        "ds_appid": 1180760,
+        "steamcmd_anonymous": false,
+        "host_targets": []
+      },
+      "join_experience": {
+        "method": "manual",
+        "pre_join_checks": [
+          "ror2_disable_crossplay_and_restart",
+          "steam_share_ip_friends_or_always",
+          "easytier_vlan_and_sdr_shield_ready"
+        ],
+        "friend_steps_zh": [
+          "全员在《雨中冒险 2》设置 → 游戏玩法中关闭「跨平台联机 (Crossplay)」并完全重启游戏（切回 Steamworks P2P，脱离 EOS 中继）",
+          "全员在 Steam → 设置 → 游戏中 → Steam 网络 → 将「共享 IP 地址」改为「仅好友」或「始终」",
+          "房主点击「开启通道劫持 (屏蔽 SDR + 拉起 EasyTier)」生成 SR1-... 房间码；朋友粘贴房间码加入同一 10.14.0.0/24 虚拟局域网并同步启用 SDR 屏蔽盾",
+          "照常通过 Steam 好友邀请开房/进房（或在游戏控制台使用 connect_steamworks_p2p <房主SteamID64>）；在下方实时流量监控确认 sr-easytier0 虚拟网卡收发字节增长即劫持生效；若超时请一键回滚至官方 SDR"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 730,
+        "slug": "counter-strike-2",
+        "name_zh": "反恐精英 2 (CS2)",
+        "name_en": "Counter-Strike 2",
+        "updated_at": "2026-12-22",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "dedicated_server",
+        "anti_cheat": "vac",
+        "anti_cheat_policy": "strict_no_injection_no_divert"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "bypass_sdr_args": "+net_client_steamdatagram_enable_override -1",
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "udp",
+            "default_port": 27015,
+            "required": true,
+            "must_preserve_port_number": false
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "frp",
+          "ipv6_via_local_proxy",
+          "vlan_easytier",
+          "vlan_wireguard",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "ipv6_via_local_proxy",
+          "frp",
+          "vlan_easytier",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": false,
+        "notes": "仅支持私人专用服直连，严格禁止注入/Hook/WinDivert，严禁触碰官方匹配。服务端安装、启动与私有 .vpk 地图同步直接复用 cs-lan-relay\\server。"
+      },
+      "deployment": {
+        "has_official_ds": true,
+        "ds_appid": 730,
+        "steamcmd_anonymous": true,
+        "host_targets": [
+          "local_pc"
+        ],
+        "min_ram_mb": 6144,
+        "min_disk_gb": 90,
+        "reuse_scripts_from": "cs-lan-relay/server",
+        "config_files": [
+          "game/csgo/cfg/cs_lan_relay.cfg"
+        ],
+        "start_template": "powershell -ExecutionPolicy Bypass -File \"cs-lan-relay/server/start_cs2.ps1\"",
+        "required_tokens": [
+          {
+            "id": "steam_gslt",
+            "name_zh": "Steam 游戏服务器登录令牌 (GSLT, AppID 730)",
+            "help_url": "https://steamcommunity.com/dev/managegameservers",
+            "required_when": "sv_lan == 0"
+          }
+        ]
+      },
+      "join_experience": {
+        "method": "steam_uri",
+        "uri_template": "steam://rungameid/730//+net_client_steamdatagram_enable_override -1 +password \"{{server.password}}\" +connect {{endpoint.host}}:{{endpoint.port}}",
+        "launch_args_template": "+net_client_steamdatagram_enable_override -1 +password \"{{server.password}}\" +connect {{endpoint.host}}:{{endpoint.port}}",
+        "console_command_template": "net_client_steamdatagram_enable_override -1; password \"{{server.password}}\"; connect {{endpoint.host}}:{{endpoint.port}}",
+        "pre_join_checks": [
+          "sync_private_vpk_maps_if_present"
+        ],
+        "friend_steps_zh": [
+          "粘贴房间码并点击「一键加入」",
+          "客户端将校验私有 .vpk 地图（如有）、建立低延迟通道并拉起 CS2 直连进服"
+        ]
+      }
+    },
+    {
+      "meta": {
+        "schema_version": 1,
+        "appid": 892970,
+        "slug": "valheim",
+        "name_zh": "英灵神殿",
+        "name_en": "Valheim",
+        "updated_at": "2026-12-23",
+        "maintainers": [
+          "steam-relay-core"
+        ]
+      },
+      "classification": {
+        "support_tier": "full",
+        "multiplayer_mode": "dedicated_server",
+        "anti_cheat": "none",
+        "anti_cheat_policy": "no_modification"
+      },
+      "network": {
+        "protocols": [
+          "udp"
+        ],
+        "ipv6_native": false,
+        "ports": [
+          {
+            "name": "game",
+            "protocol": "udp",
+            "default_port": 2456,
+            "required": true,
+            "must_preserve_port_number": true
+          },
+          {
+            "name": "query",
+            "protocol": "udp",
+            "default_port": 2457,
+            "required": true,
+            "must_preserve_port_number": true
+          }
+        ]
+      },
+      "channels": {
+        "supported": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "vlan_wireguard",
+          "official_fallback"
+        ],
+        "recommended_order": [
+          "vlan_easytier",
+          "frp",
+          "ipv6_via_local_proxy",
+          "official_fallback"
+        ],
+        "frp_modes": [
+          "sudp",
+          "udp"
+        ],
+        "vlan_requires_broadcast": false,
+        "notes": "无反作弊，支持独立专用服 (AppID 896660) 与游戏内直接开服。务必关闭「跨平台 (Crossplay / -crossplay)」以脱离 PlayFab 中继，改走 Steam 直连 IP:2456；Valheim 固定使用 2456 与 2457 连续双 UDP 端口，推荐 EasyTier、自建 frp SUDP 或手动端口转发通道。"
+      },
+      "deployment": {
+        "has_official_ds": true,
+        "ds_appid": 896660,
+        "steamcmd_anonymous": true,
+        "host_targets": [
+          "local_pc",
+          "linux_vps"
+        ],
+        "min_ram_mb": 4096,
+        "min_disk_gb": 3
+      },
+      "join_experience": {
+        "method": "manual",
+        "console_command_template": "{{endpoint.host}}:{{endpoint.port}}",
+        "pre_join_checks": [
+          "disable_crossplay_for_direct_ip"
+        ],
+        "friend_steps_zh": [
+          "房主开房或启动专用服时请取消勾选「跨平台 (Crossplay)」，确保直接监听 UDP 2456/2457",
+          "点击「一键加入」建立联机通道后，启动《英灵神殿》→ 加入游戏 → 点击「添加服务器」",
+          "输入客户端给出的连接地址 {{endpoint.host}}:{{endpoint.port}} 与房间密码即可直连"
+        ]
+      }
+    }
+  ]
+}

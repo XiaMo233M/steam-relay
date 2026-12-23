@@ -1,0 +1,63 @@
+[meta]
+schema_version = 1
+appid = 322330
+slug = "dont-starve-together"
+name_zh = "饥荒：联机版"
+name_en = "Don't Starve Together"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "dedicated_server"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+
+[[network.ports]]
+name = "master_game"
+protocol = "udp"
+default_port = 10999
+required = true
+must_preserve_port_number = true
+
+[[network.ports]]
+name = "caves_game"
+protocol = "udp"
+default_port = 11000
+required = false
+must_preserve_port_number = true
+
+[channels]
+supported = ["vlan_easytier", "vlan_wireguard", "frp", "ipv6_via_local_proxy", "official_fallback"]
+recommended_order = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = true
+notes = "【首个端到端验收游戏 · 2026-12-23】SteamCMD AppID 343050 匿名可装（约 4.7 GB）。开启洞穴时 Master(10999/UDP) 与 Caves(11000/UDP) 必须同端口映射，优先推荐 EasyTier 虚拟局域网（开启 UDP 广播中继）避免洞穴迁移地址错配；frp SUDP 双端口与公网 IPv6 本地 4-to-6 代理同样支持。"
+
+[deployment]
+has_official_ds = true
+ds_appid = 343050
+steamcmd_anonymous = true
+host_targets = ["local_pc", "linux_vps"]
+min_ram_mb = 2048
+min_disk_gb = 6
+save_dir_template = "%USERPROFILE%/Documents/Klei/DoNotStarveTogether/{{cluster_name}}"
+
+[[deployment.required_tokens]]
+id = "klei_cluster_token"
+name_zh = "Klei 服务器令牌 (cluster_token.txt)"
+help_url = "https://accounts.klei.com/account/game/servers?game=DontStarveTogether"
+required_when = "always"
+
+[join_experience]
+method = "lan_browser_or_clipboard_console"
+console_command_template = 'c_connect("{{endpoint.host}}", {{endpoint.port}}, "{{server.password}}")'
+pre_join_checks = ["ensure_matching_mods_if_any"]
+friend_steps_zh = [
+  "点击「一键连接」加入房间通道并启动《饥荒：联机版》",
+  "进入「浏览游戏」→ 勾选「仅局域网 (LAN)」即可看到房间；若未显示请按 ~ 打开控制台粘贴已复制的 c_connect 命令回车"
+]

@@ -1,0 +1,48 @@
+[meta]
+schema_version = 1
+appid = 427520
+slug = "factorio"
+name_zh = "异星工厂"
+name_en = "Factorio"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "listen_direct"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = true
+
+[[network.ports]]
+name = "game"
+protocol = "udp"
+default_port = 34197
+required = true
+must_preserve_port_number = false
+
+[channels]
+supported = ["ipv6_direct", "vlan_easytier", "frp", "ipv6_via_local_proxy", "official_fallback"]
+recommended_order = ["ipv6_direct", "vlan_easytier", "frp", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = true
+notes = "无反作弊（基于确定性锁步校验），原生支持 IPv6、局域网发现与 UDP 34197 地址直连，也可用本机游戏自带 --start-server 跑无头服。支持所有通道（公网 IPv6 直连、EasyTier 局域网广播、自建 frp SUDP 及手动 UDP 端口转发）。"
+
+[deployment]
+has_official_ds = false
+host_targets = ["local_pc", "linux_vps"]
+min_ram_mb = 2048
+min_disk_gb = 4
+
+[join_experience]
+method = "launch_args"
+launch_args_template = "--mp-connect {{endpoint.host}}:{{endpoint.port}}"
+console_command_template = "{{endpoint.host}}:{{endpoint.port}}"
+friend_steps_zh = [
+  "房主在《异星工厂》选择「多人游戏 → 主持存档/新游戏」，保持默认 UDP 34197 端口并勾选允许局域网",
+  "朋友粘贴房间码点击「建立通道」后，在游戏内进入「多人游戏 → 连接到地址」",
+  "粘贴 {{endpoint.host}}:{{endpoint.port}} 即可直连（EasyTier 模式下也可在局域网列表直接看到房间）"
+]

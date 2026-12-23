@@ -1,0 +1,57 @@
+[meta]
+schema_version = 1
+appid = 892970
+slug = "valheim"
+name_zh = "英灵神殿"
+name_en = "Valheim"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "dedicated_server"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+
+[[network.ports]]
+name = "game"
+protocol = "udp"
+default_port = 2456
+required = true
+must_preserve_port_number = true
+
+[[network.ports]]
+name = "query"
+protocol = "udp"
+default_port = 2457
+required = true
+must_preserve_port_number = true
+
+[channels]
+supported = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "vlan_wireguard", "official_fallback"]
+recommended_order = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = false
+notes = "无反作弊，支持独立专用服 (AppID 896660) 与游戏内直接开服。务必关闭「跨平台 (Crossplay / -crossplay)」以脱离 PlayFab 中继，改走 Steam 直连 IP:2456；Valheim 固定使用 2456 与 2457 连续双 UDP 端口，推荐 EasyTier、自建 frp SUDP 或手动端口转发通道。"
+
+[deployment]
+has_official_ds = true
+ds_appid = 896660
+steamcmd_anonymous = true
+host_targets = ["local_pc", "linux_vps"]
+min_ram_mb = 4096
+min_disk_gb = 3
+
+[join_experience]
+method = "manual"
+console_command_template = "{{endpoint.host}}:{{endpoint.port}}"
+pre_join_checks = ["disable_crossplay_for_direct_ip"]
+friend_steps_zh = [
+  "房主开房或启动专用服时请取消勾选「跨平台 (Crossplay)」，确保直接监听 UDP 2456/2457",
+  "点击「一键加入」建立联机通道后，启动《英灵神殿》→ 加入游戏 → 点击「添加服务器」",
+  "输入客户端给出的连接地址 {{endpoint.host}}:{{endpoint.port}} 与房间密码即可直连"
+]

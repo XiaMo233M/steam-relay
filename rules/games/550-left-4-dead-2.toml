@@ -1,0 +1,37 @@
+[meta]
+schema_version = 1
+appid = 550
+slug = "left-4-dead-2"
+name_zh = "求生之路 2"
+name_en = "Left 4 Dead 2"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "official_only"
+multiplayer_mode = "official_server_only"
+anti_cheat = "vac"
+anti_cheat_policy = "official_only"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+ports = []
+
+[channels]
+supported = ["official_fallback"]
+recommended_order = ["official_fallback"]
+frp_modes = []
+vlan_requires_broadcast = false
+notes = "【反作弊安全红线 · 仅官方通道】《求生之路 2》启用 VAC (Valve Anti-Cheat)。遵循本项目「不触碰任何带反作弊的游戏、严禁劫持与注入」原则，明确标注为 official_only 且彻底禁用通道劫持功能。"
+
+[deployment]
+has_official_ds = false
+host_targets = []
+
+[join_experience]
+method = "manual"
+friend_steps_zh = [
+  "本游戏受 VAC 反作弊保护，steam-relay 严格禁止对其进行任何 P2P 劫持或流量接管",
+  "请直接点击「通过 Steam 启动」使用官方联机或游戏自带联机方式"
+]

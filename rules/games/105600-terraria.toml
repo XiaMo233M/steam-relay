@@ -1,0 +1,49 @@
+[meta]
+schema_version = 1
+appid = 105600
+slug = "terraria"
+name_zh = "泰拉瑞亚"
+name_en = "Terraria"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "listen_direct"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["tcp"]
+ipv6_native = false
+
+[[network.ports]]
+name = "game"
+protocol = "tcp"
+default_port = 7777
+required = true
+must_preserve_port_number = false
+
+[channels]
+supported = ["frp", "vlan_easytier", "ipv6_via_local_proxy", "vlan_wireguard", "official_fallback"]
+recommended_order = ["frp", "vlan_easytier", "ipv6_via_local_proxy", "official_fallback"]
+frp_modes = ["stcp", "tcp", "xtcp"]
+vlan_requires_broadcast = false
+notes = "无反作弊，使用纯 TCP 7777 端口（游戏内 Host & Play 或独立 TerrariaServer.exe / AppID 105610 均原生支持 IP 直连）。完美兼容樱花 FRP / 向日葵等手动 TCP 端口转发通道、通用 frpc 与 EasyTier 虚拟局域网，彻底绕开 Steam 好友邀请高延迟。"
+
+[deployment]
+has_official_ds = true
+ds_appid = 105610
+steamcmd_anonymous = true
+host_targets = ["local_pc", "linux_vps"]
+min_ram_mb = 1024
+min_disk_gb = 1
+
+[join_experience]
+method = "manual"
+console_command_template = "{{endpoint.host}}:{{endpoint.port}}"
+friend_steps_zh = [
+  "房主在《泰拉瑞亚》选择「多人模式 → 主持并开始游戏」（或运行 TerrariaServer.exe 监听 TCP 7777）",
+  "朋友粘贴房间码点击「建立通道」，记下或复制连接地址 {{endpoint.host}} 与端口 {{endpoint.port}}",
+  "在游戏内选择「多人模式 → 通过 IP 加入」，依次输入地址与端口即可低延迟进服"
+]

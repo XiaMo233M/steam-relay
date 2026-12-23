@@ -1,0 +1,47 @@
+# Secrets & local configs (NEVER commit)
+server/config.env
+*.local.*
+*.env
+.env
+.env.*
+!*config.env.example
+*.key
+*.pem
+*_id_ed25519*
+key.txt
+frpc.toml
+frps.toml
+!*.example.toml
+
+# Node / Frontend
+node_modules/
+client/dist/
+client/node_modules/
+.pnpm-store/
+
+# Rust / Tauri
+target/
+client/src-tauri/target/
+client/src-tauri/gen/
+rules/validator/target/
+**/*.rs.bk
+
+# Sidecar binaries (downloaded/extracted via scripts/prepare-sidecars.ps1 on build host)
+client/src-tauri/binaries/*.exe
+client/src-tauri/binaries/*.dll
+client/src-tauri/binaries/easytier/*.exe
+client/src-tauri/binaries/easytier/*.dll
+!client/src-tauri/binaries/.gitkeep
+!client/src-tauri/binaries/easytier/.gitkeep
+
+# Temporary / OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+_brief_*.txt
+_run_*.ps1
+_cargo_check.cmd
+_tauri_build.cmd
+scratch/
+.local-cache/
+dist-portable/

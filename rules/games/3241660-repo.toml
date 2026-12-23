@@ -1,0 +1,37 @@
+[meta]
+schema_version = 1
+appid = 3241660
+slug = "repo"
+name_zh = "R.E.P.O."
+name_en = "R.E.P.O."
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "official_only"
+multiplayer_mode = "official_server_only"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+ports = []
+
+[channels]
+supported = ["official_fallback"]
+recommended_order = ["official_fallback"]
+frp_modes = []
+vlan_requires_broadcast = false
+notes = "【如实标注 · 仅官方通道】虽然《R.E.P.O.》无反作弊，但其原版联机与语音底层走 Photon Cloud（Photon PUN / Voice）云服务器中继，而非 Steam SDR 或本地监听端口。为坚守「不注入、不装第三方 Mod 改游戏文件」红线，屏蔽 Steam SDR 或端口转发对原版无效，因此如实标注仅官方通道。"
+
+[deployment]
+has_official_ds = false
+host_targets = []
+
+[join_experience]
+method = "manual"
+friend_steps_zh = [
+  "原版《R.E.P.O.》使用 Photon Cloud 云中继（非 Steam P2P/SDR），无法通过屏蔽 SDR 或端口转发改道自建通道",
+  "请直接通过 Steam 启动使用官方联机（可在游戏内尝试切换更近的 Photon 区域，如 Asia / JP / HK）"
+]

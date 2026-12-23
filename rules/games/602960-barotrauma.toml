@@ -1,0 +1,56 @@
+[meta]
+schema_version = 1
+appid = 602960
+slug = "barotrauma"
+name_zh = "潜渊症"
+name_en = "Barotrauma"
+updated_at = "2026-12-23"
+maintainers = ["steam-relay-core"]
+
+[classification]
+support_tier = "full"
+multiplayer_mode = "dedicated_server"
+anti_cheat = "none"
+anti_cheat_policy = "no_modification"
+
+[network]
+protocols = ["udp"]
+ipv6_native = false
+
+[[network.ports]]
+name = "game"
+protocol = "udp"
+default_port = 27015
+required = true
+must_preserve_port_number = false
+
+[[network.ports]]
+name = "query"
+protocol = "udp"
+default_port = 27016
+required = false
+must_preserve_port_number = false
+
+[channels]
+supported = ["frp", "vlan_easytier", "ipv6_via_local_proxy", "vlan_wireguard", "official_fallback"]
+recommended_order = ["vlan_easytier", "frp", "ipv6_via_local_proxy", "official_fallback"]
+frp_modes = ["sudp", "udp"]
+vlan_requires_broadcast = false
+notes = "无反作弊，使用 Lidgren UDP 27015 端口，游戏内开房或官方独立专用服 (AppID 1026340) 均原生支持「直接加入 (Direct Join)」。跳过 Steam P2P 代理即可彻底解决潜艇同步卡顿与掉线，支持 EasyTier、自建 frp SUDP 与樱花 FRP / 向日葵 UDP 转发。"
+
+[deployment]
+has_official_ds = true
+ds_appid = 1026340
+steamcmd_anonymous = true
+host_targets = ["local_pc", "linux_vps"]
+min_ram_mb = 2048
+min_disk_gb = 3
+
+[join_experience]
+method = "manual"
+console_command_template = "{{endpoint.host}}:{{endpoint.port}}"
+friend_steps_zh = [
+  "房主在《潜渊症》选择「主持服务器」（取消纯 Steam P2P，监听 UDP 27015）或启动专用服",
+  "房主点击「一键打通联机通道」生成房间码发给朋友",
+  "朋友建立通道后在游戏内进入「服务器浏览器 → 直接加入」，输入 {{endpoint.host}}:{{endpoint.port}} 即可直连"
+]
